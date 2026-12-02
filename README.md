@@ -35,8 +35,8 @@ Formules (choisies par l'organisateur·rice, appliquées à toute la tontine) et
 | Formule | Prix | Membres | Frais par cotisation |
 |---|---|---|---|
 | Free | 0 € | 2 à 6 (1 tontine en cours) | 1,9 % + 0,30 € |
-| Premium | 4,99 €/mois | 7 à 14, tontines illimitées | 1,2 % + 0,30 € |
-| Business | 14,99 €/mois | 15 à 50, tontines illimitées | 0,8 % + 0,30 € |
+| Premium | 4,99 €/mois | 7 à 15, tontines illimitées | 1,2 % + 0,30 € |
+| Business | 14,99 €/mois | 16 à 50, tontines illimitées | 0,8 % + 0,30 € |
 
 Business inclut en plus : support prioritaire ; bientôt : relances automatiques des retardataires, co-organisateur·rice, export Excel.
 Les frais sont calibrés pour couvrir les frais indicatifs de CentralPay (prélèvement SEPA : 0,5 % + 0,20 € HT) ; à ajuster avec la grille définitive. La part fixe de 0,30 € s'applique en euros et en livres.

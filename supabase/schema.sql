@@ -156,7 +156,7 @@ declare
 begin
   if uid is null then raise exception 'NOT_AUTHENTICATED'; end if;
   select plan into v_plan from public.profiles where id = uid;
-  v_limit := case v_plan when 'business' then 50 when 'premium' then 14 else 6 end;
+  v_limit := case v_plan when 'business' then 50 when 'premium' then 15 else 6 end;
   if p_max_members is null or p_max_members < 2 or p_max_members > v_limit then raise exception 'PLAN_LIMIT_MEMBERS'; end if;
   if coalesce(v_plan,'free') = 'free' and exists (
        select 1 from public.tontines where owner_id = uid and status <> 'completed') then

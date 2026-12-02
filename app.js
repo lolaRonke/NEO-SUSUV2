@@ -96,11 +96,11 @@
   // À ajuster dès réception de la grille tarifaire définitive de CentralPay.
   const PLANS = {
     free:     { name: "Free",     price: 0,     fee: 1.9, fixed: 0.30, minMembers: 2,  maxMembers: 6,  maxTontines: 1 },
-    premium:  { name: "Premium",  price: 4.99,  fee: 1.2, fixed: 0.30, minMembers: 7,  maxMembers: 14, maxTontines: null },
-    business: { name: "Business", price: 14.99, fee: 0.8, fixed: 0.30, minMembers: 15, maxMembers: 50, maxTontines: null }
+    premium:  { name: "Premium",  price: 4.99,  fee: 1.2, fixed: 0.30, minMembers: 7,  maxMembers: 15, maxTontines: null },
+    business: { name: "Business", price: 14.99, fee: 0.8, fixed: 0.30, minMembers: 16, maxMembers: 50, maxTontines: null }
   };
   // Formule minimale pour un nombre de membres donné
-  function planFor(members) { return members >= 15 ? "business" : members >= 7 ? "premium" : "free"; }
+  function planFor(members) { return members >= 16 ? "business" : members >= 7 ? "premium" : "free"; }
   function fee(amount, plan, currency) {
     const p = PLANS[plan] || PLANS.free;
     const fixed = (!currency || currency === "EUR" || currency === "GBP") ? p.fixed : 0;
@@ -157,7 +157,7 @@
     "NOT_MEMBER": ["Vous n'êtes pas membre de cette tontine", "You are not a member of this tontine"],
     "NOT_OWNER": ["Seul·e l'organisateur·rice peut faire cela", "Only the organiser can do this"],
     "PLAN_LIMIT_TONTINES": ["Le plan Free est limité à 1 tontine en cours. Passez Premium pour en créer plus.", "The Free plan allows 1 ongoing tontine. Go Premium for more."],
-    "PLAN_LIMIT_MEMBERS": ["Trop de membres pour votre formule. Free : jusqu'à 6 membres · Premium (4,99 €/mois) : jusqu'à 14 · Business (14,99 €/mois) : de 15 à 50.", "Too many members for your plan. Free: up to 6 members · Premium (€4.99/mo): up to 14 · Business (€14.99/mo): 15 to 50."],
+    "PLAN_LIMIT_MEMBERS": ["Trop de membres pour votre formule. Free : jusqu'à 6 membres · Premium (4,99 €/mois) : jusqu'à 15 · Business (14,99 €/mois) : de 16 à 50.", "Too many members for your plan. Free: up to 6 members · Premium (€4.99/mo): up to 15 · Business (€14.99/mo): 16 to 50."],
     "NOT_ENOUGH_MEMBERS": ["Il faut au moins 2 membres pour démarrer", "At least 2 members are needed to start"],
     "INVALID_INPUT": ["Vérifiez les champs du formulaire", "Please check the form fields"],
     "FORBIDDEN": ["Accès refusé", "Access denied"],

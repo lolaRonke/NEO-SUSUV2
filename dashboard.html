@@ -100,12 +100,12 @@
         <div class="tag" data-fr="POPULAIRE" data-en="POPULAR">POPULAIRE</div>
         <div class="pc-name">Premium</div><div class="pc-price">4,99 €</div><div class="pc-per" data-fr="par mois" data-en="per month">par mois</div>
         <div class="pc-comm" style="color:var(--gold)">1,2 % + 0,30 €</div>
-        <div class="pc-feat"><b data-fr="7 à 14 membres" data-en="7 to 14 members">7 à 14 membres</b><br><span data-fr="Tontines illimitées" data-en="Unlimited tontines">Tontines illimitées</span></div>
+        <div class="pc-feat"><b data-fr="7 à 15 membres" data-en="7 to 15 members">7 à 15 membres</b><br><span data-fr="Tontines illimitées" data-en="Unlimited tontines">Tontines illimitées</span></div>
       </div>
       <div class="plan-card" data-plan="business">
         <div class="pc-name">Business</div><div class="pc-price">14,99 €</div><div class="pc-per" data-fr="par mois" data-en="per month">par mois</div>
         <div class="pc-comm" style="color:var(--em-pale)">0,8 % + 0,30 €</div>
-        <div class="pc-feat"><b data-fr="15 à 50 membres" data-en="15 to 50 members">15 à 50 membres</b><br><span data-fr="Tontines illimitées" data-en="Unlimited tontines">Tontines illimitées</span></div>
+        <div class="pc-feat"><b data-fr="16 à 50 membres" data-en="16 to 50 members">16 à 50 membres</b><br><span data-fr="Tontines illimitées" data-en="Unlimited tontines">Tontines illimitées</span></div>
       </div>
     </div>
     <div class="fee-box" style="margin-top:6px">
@@ -139,7 +139,7 @@ function render() {
   const plan = NS.PLANS[p.plan] || NS.PLANS.free;
   document.getElementById("planName").textContent = t("Formule " + plan.name + " — frais " + NS.feeLabel(p.plan) + " par cotisation", plan.name + " plan — " + NS.feeLabel(p.plan) + " fee per contribution");
   document.getElementById("planFee").textContent = p.plan === "free"
-    ? t("Jusqu'à 6 membres. Premium (4,99 €/mois) : 7 à 14 membres · Business (14,99 €/mois) : dès 15", "Up to 6 members. Premium (€4.99/mo): 7–14 members · Business (€14.99/mo): 15+")
+    ? t("Jusqu'à 6 membres. Premium (4,99 €/mois) : 7 à 15 membres · Business (14,99 €/mois) : dès 16", "Up to 6 members. Premium (€4.99/mo): 7–15 members · Business (€14.99/mo): 16+")
     : t("Merci de ta confiance ✦", "Thank you for your trust ✦");
   const badge = document.getElementById("planBadge");
   badge.textContent = plan.name.toUpperCase();
