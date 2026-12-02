@@ -57,6 +57,15 @@
       <input type="password" id="password" placeholder="••••••••" minlength="8" required autocomplete="new-password">
       <div class="pwd-strength"><div class="pwd-bar" id="pwdBar"></div></div>
     </div>
+    <div class="consent-box">
+      <label class="consent-line"><input type="checkbox" id="cTerms" required>
+        <span><span data-fr="J'accepte les conditions d'utilisation et j'ai lu la" data-en="I accept the terms of use and have read the">J'accepte les conditions d'utilisation et j'ai lu la</span> <a href="./confidentialite.html" target="_blank" data-fr="politique de confidentialité" data-en="privacy policy">politique de confidentialité</a> *</span></label>
+      <label class="consent-line"><input type="checkbox" id="cVoice">
+        <span data-fr="Activer l'assistant vocal IA (OpenAI, États-Unis). Facultatif." data-en="Enable the AI voice assistant (OpenAI, USA). Optional.">Activer l'assistant vocal IA (OpenAI, États-Unis). Facultatif.</span></label>
+      <label class="consent-line"><input type="checkbox" id="cMarketing">
+        <span data-fr="Recevoir les actualités NEOSUSU par e-mail. Facultatif." data-en="Receive NEOSUSU news by email. Optional.">Recevoir les actualités NEOSUSU par e-mail. Facultatif.</span></label>
+      <p class="consent-note" data-fr="Votre Score NEO est calculé à partir de votre historique de cotisations, jamais de votre pays ou de votre langue. Vous pouvez demander une revue humaine à tout moment." data-en="Your NEO Score is based on your contribution history, never your country or language. You can request a human review anytime.">Votre Score NEO est calculé à partir de votre historique de cotisations, jamais de votre pays ou de votre langue. Vous pouvez demander une revue humaine à tout moment.</p>
+    </div>
     <button type="submit" class="btn btn-primary btn-submit" id="submitBtn" data-fr="Créer mon compte ✦" data-en="Create my account ✦">Créer mon compte ✦</button>
   </form>
 
@@ -96,6 +105,8 @@ document.getElementById("signupForm").addEventListener("submit", async e => {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return NS.showMsg("msg", t("Adresse email invalide", "Invalid email address"));
   if (!/^\+?[0-9 ().-]{6,25}$/.test(meta.phone)) return NS.showMsg("msg", t("Numéro de téléphone invalide", "Invalid phone number"));
   if (pw.length < 8) return NS.showMsg("msg", t("Mot de passe trop court (8 caractères minimum)", "Password too short (8 characters minimum)"));
+  if (!document.getElementById("cTerms").checked) return NS.showMsg("msg", t("Acceptez les conditions et la politique de confidentialité", "Please accept the terms and privacy policy"));
+  await saveConsents("signup");
 
   NS.setLoading(btn, true, t("Création…", "Creating…"));
   try {
@@ -114,11 +125,23 @@ document.getElementById("signupForm").addEventListener("submit", async e => {
   NS.setLoading(btn, false);
 });
 
+async function saveConsents(source) {
+  if (!window.NEO_RGPD) return;
+  try {
+    const prev = (NEO_RGPD.getConsents() || {}).choices || {};
+    await NEO_RGPD.setConsents({ analytics: !!prev.analytics, voice_ai: document.getElementById("cVoice").checked, marketing: document.getElementById("cMarketing").checked }, source);
+    NEO_RGPD.track("signup", { method: source === "signup" ? "email" : "google" });
+  } catch (e) {}
+}
+
 document.getElementById("googleBtn").addEventListener("click", async () => {
+  if (!document.getElementById("cTerms").checked) return NS.showMsg("msg", t("Acceptez les conditions et la politique de confidentialité", "Please accept the terms and privacy policy"));
+  await saveConsents("signup-google");
   try { NS.exitDemo(); await NS.signInWithGoogle(); } catch (err) { NS.showMsg("msg", NS.errText(err)); }
 });
 
 NS.getUser().then(u => { if (u) location.replace("./dashboard.html"); }).catch(() => {});
 </script>
+<script src="./neo-rgpd.js"></script>
 </body>
 </html>

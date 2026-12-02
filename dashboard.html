@@ -32,6 +32,8 @@
 .pc-per { font-size: 10px; color: var(--text2); margin-bottom: 8px; }
 .pc-comm { font-size: 12px; font-weight: 800; margin-bottom: 6px; }
 .pc-feat { font-size: 10px; color: var(--text2); line-height: 1.6; }
+.pc-feat b { color: var(--text); font-size: 11px; }
+.pc-comm { white-space: nowrap; font-size: 11px !important; }
 </style>
 </head>
 <body>
@@ -59,7 +61,7 @@
     <div class="other-cur" id="receivedOther"></div>
     <div class="hero-sub"><span data-fr="Total cotisé :" data-en="Total contributed:">Total cotisé :</span> <span id="contributed">0</span></div>
     <div class="score-bar"><div class="score-fill" id="scoreBar" style="width:0"></div></div>
-    <div class="hero-sub"><span data-fr="Score de fiabilité" data-en="Reliability score">Score de fiabilité</span> : <strong id="scoreVal">—</strong>/100</div>
+    <div class="hero-sub"><span data-fr="Score NEO" data-en="NEO Score">Score NEO</span> : <strong id="scoreVal">—</strong>/100 · <a href="./mes-donnees.html" style="color:var(--gold-pale);text-decoration:none" data-fr="Comprendre mon score" data-en="Understand my score">Comprendre mon score</a></div>
   </div>
 
   <div class="stats-grid">
@@ -86,27 +88,35 @@
 <div class="modal-bg" id="planModal">
   <div class="modal-sheet">
     <div class="modal-handle"></div>
-    <div class="modal-title" data-fr="Plans & commissions" data-en="Plans & commissions">Plans & commissions</div>
-    <div class="modal-sub" data-fr="Plus ton plan est élevé, moins tu paies de commission sur chaque cotisation." data-en="The higher your plan, the lower the commission on each contribution.">Plus ton plan est élevé, moins tu paies de commission sur chaque cotisation.</div>
+    <div class="modal-title" data-fr="Formules" data-en="Plans">Formules</div>
+    <div class="modal-sub" data-fr="La formule dépend de la taille de ta tontine. Elle est choisie par l'organisateur·rice et s'applique à tous les membres." data-en="The plan depends on the size of your tontine. The organiser picks it and it applies to every member.">La formule dépend de la taille de ta tontine. Elle est choisie par l'organisateur·rice et s'applique à tous les membres.</div>
     <div class="plan-row">
       <div class="plan-card" data-plan="free">
         <div class="pc-name">Free</div><div class="pc-price">0 €</div><div class="pc-per" data-fr="par mois" data-en="per month">par mois</div>
-        <div class="pc-comm" style="color:#F59A9A">1,5 %</div>
-        <div class="pc-feat"><span data-fr="1 tontine en cours" data-en="1 ongoing tontine">1 tontine en cours</span><br><span data-fr="6 membres max" data-en="6 members max">6 membres max</span></div>
+        <div class="pc-comm" style="color:#F59A9A">1,9 % + 0,30 €</div>
+        <div class="pc-feat"><b data-fr="2 à 6 membres" data-en="2 to 6 members">2 à 6 membres</b><br><span data-fr="1 tontine en cours" data-en="1 ongoing tontine">1 tontine en cours</span></div>
       </div>
       <div class="plan-card" data-plan="premium">
         <div class="tag" data-fr="POPULAIRE" data-en="POPULAR">POPULAIRE</div>
         <div class="pc-name">Premium</div><div class="pc-price">4,99 €</div><div class="pc-per" data-fr="par mois" data-en="per month">par mois</div>
-        <div class="pc-comm" style="color:var(--gold)">0,5 %</div>
-        <div class="pc-feat"><span data-fr="Tontines illimitées" data-en="Unlimited tontines">Tontines illimitées</span><br><span data-fr="20 membres max" data-en="20 members max">20 membres max</span></div>
+        <div class="pc-comm" style="color:var(--gold)">1,2 % + 0,30 €</div>
+        <div class="pc-feat"><b data-fr="7 à 14 membres" data-en="7 to 14 members">7 à 14 membres</b><br><span data-fr="Tontines illimitées" data-en="Unlimited tontines">Tontines illimitées</span></div>
       </div>
       <div class="plan-card" data-plan="business">
         <div class="pc-name">Business</div><div class="pc-price">14,99 €</div><div class="pc-per" data-fr="par mois" data-en="per month">par mois</div>
-        <div class="pc-comm" style="color:var(--em-pale)">0 %</div>
-        <div class="pc-feat"><span data-fr="50 membres max" data-en="50 members max">50 membres max</span><br><span data-fr="Support prioritaire" data-en="Priority support">Support prioritaire</span></div>
+        <div class="pc-comm" style="color:var(--em-pale)">0,8 % + 0,30 €</div>
+        <div class="pc-feat"><b data-fr="15 à 50 membres" data-en="15 to 50 members">15 à 50 membres</b><br><span data-fr="Tontines illimitées" data-en="Unlimited tontines">Tontines illimitées</span></div>
       </div>
     </div>
-    <div class="info-box gold" style="margin:14px 0" data-fr="Le changement de plan en ligne arrive bientôt. Pour passer Premium ou Business dès maintenant, écris-nous à contact@neo-susu.com." data-en="Online plan upgrades are coming soon. To upgrade now, email contact@neo-susu.com.">Le changement de plan en ligne arrive bientôt. Pour passer Premium ou Business dès maintenant, écris-nous à contact@neo-susu.com.</div>
+    <div class="fee-box" style="margin-top:6px">
+      <div class="fee-title" data-fr="En plus avec Business" data-en="Extra with Business">En plus avec Business</div>
+      <div class="fee-row"><span data-fr="⭐ Support prioritaire" data-en="⭐ Priority support">⭐ Support prioritaire</span><span class="chip chip-green" data-fr="Inclus" data-en="Included">Inclus</span></div>
+      <div class="fee-row"><span data-fr="🔔 Relances automatiques des retardataires (e-mail et SMS)" data-en="🔔 Automatic reminders for late payers (email and SMS)">🔔 Relances automatiques des retardataires (e-mail et SMS)</span><span class="chip chip-grey" data-fr="Bientôt" data-en="Soon">Bientôt</span></div>
+      <div class="fee-row"><span data-fr="👥 Co-organisateur·rice pour partager la gestion" data-en="👥 Co-organiser to share the management">👥 Co-organisateur·rice pour partager la gestion</span><span class="chip chip-grey" data-fr="Bientôt" data-en="Soon">Bientôt</span></div>
+      <div class="fee-row" style="font-weight:400"><span data-fr="📊 Export Excel des cotisations et versements" data-en="📊 Excel export of contributions and payouts">📊 Export Excel des cotisations et versements</span><span class="chip chip-grey" data-fr="Bientôt" data-en="Soon">Bientôt</span></div>
+    </div>
+    <p class="hint" style="margin:0 0 10px" data-fr="Les frais couvrent le prélèvement bancaire et la sécurisation des fonds par notre prestataire de paiement agréé. Ils s'ajoutent à chaque cotisation." data-en="Fees cover the bank direct debit and the safeguarding of funds by our licensed payment provider. They are added to each contribution.">Les frais couvrent le prélèvement bancaire et la sécurisation des fonds par notre prestataire de paiement agréé. Ils s'ajoutent à chaque cotisation.</p>
+    <div class="info-box gold" style="margin:14px 0" data-fr="Le changement de plan en ligne arrive bientôt. Pour passer Premium ou Business dès maintenant, écris-nous à contact@neosusu.com." data-en="Online plan upgrades are coming soon. To upgrade now, email contact@neosusu.com.">Le changement de plan en ligne arrive bientôt. Pour passer Premium ou Business dès maintenant, écris-nous à contact@neosusu.com.</div>
     <button class="btn btn-ghost" id="closeModal" type="button" data-fr="Fermer" data-en="Close">Fermer</button>
   </div>
 </div>
@@ -127,9 +137,9 @@ function render() {
   kyc.className = "chip " + ki.cls; kyc.textContent = ki.text;
 
   const plan = NS.PLANS[p.plan] || NS.PLANS.free;
-  document.getElementById("planName").textContent = t("Plan " + plan.name + " — commission " + String(plan.fee).replace(".", ",") + " %", plan.name + " plan — " + plan.fee + "% commission");
+  document.getElementById("planName").textContent = t("Formule " + plan.name + " — frais " + NS.feeLabel(p.plan) + " par cotisation", plan.name + " plan — " + NS.feeLabel(p.plan) + " fee per contribution");
   document.getElementById("planFee").textContent = p.plan === "free"
-    ? t("Passe Premium (4,99 €/mois) pour descendre à 0,5 %", "Go Premium (€4.99/mo) to drop to 0.5%")
+    ? t("Jusqu'à 6 membres. Premium (4,99 €/mois) : 7 à 14 membres · Business (14,99 €/mois) : dès 15", "Up to 6 members. Premium (€4.99/mo): 7–14 members · Business (€14.99/mo): 15+")
     : t("Merci de ta confiance ✦", "Thank you for your trust ✦");
   const badge = document.getElementById("planBadge");
   badge.textContent = plan.name.toUpperCase();
@@ -202,5 +212,6 @@ document.getElementById("logoutBtn").addEventListener("click", () => {
 });
 load();
 </script>
+<script src="./neo-rgpd.js"></script>
 </body>
 </html>

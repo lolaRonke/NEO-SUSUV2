@@ -17,6 +17,7 @@ NEO-SUSU · SIREN 914 419 494
 | `tontine-detail.html` | Membres, ordre de passage, paiement du tour, invitation |
 | `profile.html` | Infos personnelles, mot de passe, langue |
 | `kyc.html` | Vérification d'identité : pièce (recto/verso) + selfie |
+| `mes-donnees.html` / `confidentialite.html` | Consentements, Score NEO expliqué, export et suppression des données ; politique de confidentialité (à faire valider par un avocat) |
 | `admin.html` | Statistiques et validation des identités (réservé aux comptes `is_admin`) |
 
 Fichiers communs : `neo-susu.css` (charte), `app.js` (langue FR/EN, Supabase, démo), `config.js` (URL et clé publique Supabase).
@@ -29,7 +30,16 @@ Fichiers communs : `neo-susu.css` (charte), `app.js` (langue FR/EN, Supabase, d�
 4. À chaque tour, chacun déclare avoir payé ; quand tout le monde a payé, le pot est attribué au bénéficiaire du tour et le tour suivant commence.
 5. Après le dernier tour, la tontine passe en « Terminée ».
 
-Commission par cotisation selon le plan : Free 1,5 % · Premium 0,5 % · Business 0 %.
+Formules (choisies par l'organisateur·rice, appliquées à toute la tontine) et frais NEOSUSU ajoutés à chaque cotisation :
+
+| Formule | Prix | Membres | Frais par cotisation |
+|---|---|---|---|
+| Free | 0 € | 2 à 6 (1 tontine en cours) | 1,9 % + 0,30 € |
+| Premium | 4,99 €/mois | 7 à 14, tontines illimitées | 1,2 % + 0,30 € |
+| Business | 14,99 €/mois | 15 à 50, tontines illimitées | 0,8 % + 0,30 € |
+
+Business inclut en plus : support prioritaire ; bientôt : relances automatiques des retardataires, co-organisateur·rice, export Excel.
+Les frais sont calibrés pour couvrir les frais indicatifs de CentralPay (prélèvement SEPA : 0,5 % + 0,20 € HT) ; à ajuster avec la grille définitive. La part fixe de 0,30 € s'applique en euros et en livres.
 
 > Le paiement en ligne (carte, Mobile Money) n'est pas encore branché : le bouton « J'ai payé ma part » enregistre le versement fait à l'organisateur.
 
@@ -39,6 +49,7 @@ Les scripts sont dans `supabase/`, à exécuter **dans l'ordre** (SQL Editor →
 
 1. `schema.sql` — tables, sécurité RLS, fonctions des tontines
 2. `002_kyc.sql` — vérification d'identité (espace de stockage privé `kyc`, dossiers, validation admin)
+3. `003_rgpd_smart_data.sql` — consentements, journal d'événements, demandes RGPD, Score NEO (pages `mes-donnees.html` et `confidentialite.html`)
 
 ## Vérification d'identité (KYC)
 

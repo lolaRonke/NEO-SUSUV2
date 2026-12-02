@@ -132,9 +132,15 @@ create trigger on_auth_user_created after insert on auth.users
   for each row execute function public.handle_new_user();
 
 -- ── FONCTIONS MÉTIER (RPC) ───────────────────────────────────────────
-create or replace function public.plan_fee_rate(p_plan text)
+-- Frais NEOSUSU par cotisation = pourcentage + part fixe (0,30 € en EUR/GBP).
+-- Calibrés pour couvrir les frais du prestataire de paiement (prélèvement SEPA) :
+-- Free 1,9 % · Premium 1,2 % · Business 0,8 %. À ajuster avec la grille définitive de CentralPay.
+-- La formule appliquée est celle de l'organisateur·rice de la tontine.
+create or replace function public.plan_fee(p_plan text, p_amount numeric, p_currency text)
 returns numeric language sql immutable set search_path = '' as $$
-  select case p_plan when 'business' then 0 when 'premium' then 0.5 else 1.5 end::numeric;
+  select round(
+    p_amount * (case p_plan when 'business' then 0.8 when 'premium' then 1.2 else 1.9 end) / 100
+    + (case when p_currency in ('EUR','GBP') then 0.30 else 0 end), 2);
 $$;
 
 create or replace function public.create_tontine(
@@ -150,7 +156,7 @@ declare
 begin
   if uid is null then raise exception 'NOT_AUTHENTICATED'; end if;
   select plan into v_plan from public.profiles where id = uid;
-  v_limit := case v_plan when 'business' then 50 when 'premium' then 20 else 6 end;
+  v_limit := case v_plan when 'business' then 50 when 'premium' then 14 else 6 end;
   if p_max_members is null or p_max_members < 2 or p_max_members > v_limit then raise exception 'PLAN_LIMIT_MEMBERS'; end if;
   if coalesce(v_plan,'free') = 'free' and exists (
        select 1 from public.tontines where owner_id = uid and status <> 'completed') then
@@ -224,8 +230,8 @@ begin
     raise exception 'ALREADY_PAID';
   end if;
 
-  select plan into v_plan from public.profiles where id = uid;
-  v_fee := round(t.amount * public.plan_fee_rate(v_plan) / 100, 2);
+  select plan into v_plan from public.profiles where id = t.owner_id;
+  v_fee := public.plan_fee(v_plan, t.amount, t.currency);
   insert into public.contributions (tontine_id, user_id, round, amount, fee) values (p_tontine, uid, t.current_round, t.amount, v_fee);
   update public.profiles set score = least(100, score + 2) where id = uid;
 
@@ -288,7 +294,7 @@ begin
     'id', t.id, 'name', t.name, 'description', t.description, 'amount', t.amount, 'currency', t.currency,
     'frequency', t.frequency, 'max_members', t.max_members, 'start_date', t.start_date, 'invite_code', t.invite_code,
     'status', t.status, 'current_round', t.current_round, 'is_owner', t.owner_id = uid,
-    'my_plan', (select plan from public.profiles where id = uid),
+    'my_plan', (select plan from public.profiles where id = t.owner_id),
     'members', (select coalesce(jsonb_agg(jsonb_build_object(
         'user_id', m.user_id, 'first_name', p.first_name, 'last_name', p.last_name, 'turn_order', m.turn_order,
         'is_me', m.user_id = uid,

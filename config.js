@@ -5,5 +5,5 @@
 window.NEO_CONFIG = {
   SUPABASE_URL: "https://sonxsmidrxeetptwsgpl.supabase.co",
   SUPABASE_KEY: "sb_publishable_rNwFIDJ7BvSr6SOadEeJrQ_usp5pOEk",
-  COMPANY: { name: "NEO-SUSU", siren: "914 419 494", email: "contact@neo-susu.com" }
+  COMPANY: { name: "NEO-SUSU", siren: "914 419 494", email: "contact@neosusu.com" }
 };

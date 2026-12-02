@@ -13,6 +13,9 @@
     ? window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_KEY)
     : null;
 
+  // Le module RGPD (neo-rgpd.js) cherche le client sous window.sb
+  if (sb) window.sb = sb;
+
   // ── Langue ──────────────────────────────────────────────────────
   let lang = "fr";
   try { lang = localStorage.getItem("ns_lang") || "fr"; } catch (e) {}
@@ -87,14 +90,27 @@
     return '<span class="chip ' + x[2] + '">' + esc(t(x[0], x[1])) + "</span>";
   }
 
+  // Formules : la formule de l'organisateur·rice s'applique à toute la tontine.
+  // Frais par cotisation = pourcentage + part fixe (en euros), calculés pour couvrir les frais
+  // du prestataire de paiement (CentralPay, prélèvement SEPA) et financer NEOSUSU.
+  // À ajuster dès réception de la grille tarifaire définitive de CentralPay.
   const PLANS = {
-    free:     { name: "Free",     fee: 1.5, maxMembers: 6,  maxTontines: 1 },
-    premium:  { name: "Premium",  fee: 0.5, maxMembers: 20, maxTontines: null },
-    business: { name: "Business", fee: 0,   maxMembers: 50, maxTontines: null }
+    free:     { name: "Free",     price: 0,     fee: 1.9, fixed: 0.30, minMembers: 2,  maxMembers: 6,  maxTontines: 1 },
+    premium:  { name: "Premium",  price: 4.99,  fee: 1.2, fixed: 0.30, minMembers: 7,  maxMembers: 14, maxTontines: null },
+    business: { name: "Business", price: 14.99, fee: 0.8, fixed: 0.30, minMembers: 15, maxMembers: 50, maxTontines: null }
   };
-  function fee(amount, plan) {
-    const rate = (PLANS[plan] || PLANS.free).fee;
-    return Math.round(Number(amount) * rate) / 100;
+  // Formule minimale pour un nombre de membres donné
+  function planFor(members) { return members >= 15 ? "business" : members >= 7 ? "premium" : "free"; }
+  function fee(amount, plan, currency) {
+    const p = PLANS[plan] || PLANS.free;
+    const fixed = (!currency || currency === "EUR" || currency === "GBP") ? p.fixed : 0;
+    return Math.round((Number(amount) * p.fee / 100 + fixed) * 100) / 100;
+  }
+  function feeLabel(plan, currency) {
+    const p = PLANS[plan] || PLANS.free;
+    const pct = String(p.fee).replace(".", lang === "en" ? "." : ",") + " %";
+    const fixed = (!currency || currency === "EUR" || currency === "GBP") ? " + " + money(p.fixed, currency || "EUR") : "";
+    return pct + fixed;
   }
 
   let toastTimer;
@@ -141,7 +157,7 @@
     "NOT_MEMBER": ["Vous n'êtes pas membre de cette tontine", "You are not a member of this tontine"],
     "NOT_OWNER": ["Seul·e l'organisateur·rice peut faire cela", "Only the organiser can do this"],
     "PLAN_LIMIT_TONTINES": ["Le plan Free est limité à 1 tontine en cours. Passez Premium pour en créer plus.", "The Free plan allows 1 ongoing tontine. Go Premium for more."],
-    "PLAN_LIMIT_MEMBERS": ["Trop de membres pour votre plan (Free : 6, Premium : 20, Business : 50)", "Too many members for your plan (Free: 6, Premium: 20, Business: 50)"],
+    "PLAN_LIMIT_MEMBERS": ["Trop de membres pour votre formule. Free : jusqu'à 6 membres · Premium (4,99 €/mois) : jusqu'à 14 · Business (14,99 €/mois) : de 15 à 50.", "Too many members for your plan. Free: up to 6 members · Premium (€4.99/mo): up to 14 · Business (€14.99/mo): 15 to 50."],
     "NOT_ENOUGH_MEMBERS": ["Il faut au moins 2 membres pour démarrer", "At least 2 members are needed to start"],
     "INVALID_INPUT": ["Vérifiez les champs du formulaire", "Please check the form fields"],
     "FORBIDDEN": ["Accès refusé", "Access denied"],
@@ -185,7 +201,7 @@
   }
 
   const DEMO = {
-    profile: { first_name: "Aïcha", last_name: "Diallo", email: "demo@neo-susu.com", phone: "+33 6 12 34 56 78", country: "FR", score: 82, kyc_status: "none", plan: "free", is_admin: false },
+    profile: { first_name: "Aïcha", last_name: "Diallo", email: "demo@neosusu.com", phone: "+33 6 12 34 56 78", country: "FR", score: 82, kyc_status: "none", plan: "free", is_admin: false },
     summary: { tontine_count: 3, member_total: 22, next_turn: 1, received: [{ currency: "EUR", total: 800 }], contributed: [{ currency: "EUR", total: 450 }] },
     tontines: [
       { id: "demo-1", name: "Tontine Famille Diallo", amount: 100, currency: "EUR", frequency: "monthly", max_members: 10, member_count: 8, status: "active", current_round: 4, my_turn: 5, paid_count: 6, paid_this_round: true },
@@ -321,7 +337,7 @@
 
   window.NS = {
     sb, CFG, BASE, t, setLang, applyLang, get lang() { return lang; },
-    esc, money, freqLabel, statusChip, PLANS, fee, toast, showMsg, hideMsg, setLoading, errText,
+    esc, money, freqLabel, statusChip, PLANS, planFor, fee, feeLabel, toast, showMsg, hideMsg, setLoading, errText,
     isDemo, exitDemo, DEMO,
     getUser, requireAuth, signUp, signIn, signInWithGoogle, resetPassword, updatePassword, signOut,
     rpc, getProfile, updateProfile, boot, kycInfo, uploadKycFile, kycSignedUrl

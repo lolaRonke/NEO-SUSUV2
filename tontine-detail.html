@@ -59,7 +59,7 @@ function render() {
   const root = document.getElementById("root");
   const me = d.members.find(m => m.is_me) || {};
   const n = d.members.length;
-  const myFee = NS.fee(d.amount, d.my_plan);
+  const myFee = NS.fee(d.amount, d.my_plan, d.currency);
   const beneficiary = d.members.find(m => m.turn_order === d.current_round);
   const started = new Date(d.start_date + "T00:00:00").toLocaleDateString(NS.lang === "en" ? "en-GB" : "fr-FR", { day: "numeric", month: "long", year: "numeric" });
 
@@ -85,7 +85,7 @@ function render() {
   } else if (d.status === "active") {
     html += '<div class="fee-box"><div class="fee-title">' + esc(t("Tour " + d.current_round + " — bénéficiaire : ", "Round " + d.current_round + " — beneficiary: ") + (beneficiary ? beneficiary.first_name + " " + beneficiary.last_name : "—")) + "</div>" +
       '<div class="fee-row"><span>' + esc(t("Ma cotisation", "My contribution")) + '</span><span class="fee-val">' + esc(NS.money(d.amount, d.currency)) + "</span></div>" +
-      '<div class="fee-row"><span>' + esc(t("Commission NEO-SUSU (plan ", "NEO-SUSU fee (") + NS.PLANS[d.my_plan].name + " " + String(NS.PLANS[d.my_plan].fee).replace(".", NS.lang === "en" ? "." : ",") + " %)") + '</span><span class="fee-val" style="color:var(--violet-pale)">' + esc(NS.money(myFee, d.currency)) + "</span></div>" +
+      '<div class="fee-row"><span>' + esc(t("Frais NEOSUSU (formule ", "NEOSUSU fee (") + NS.PLANS[d.my_plan].name + " · " + NS.feeLabel(d.my_plan, d.currency) + ")") + '</span><span class="fee-val" style="color:var(--violet-pale)">' + esc(NS.money(myFee, d.currency)) + "</span></div>" +
       '<div class="fee-row"><span>' + esc(t("Total à payer", "Total to pay")) + '</span><span class="fee-val" style="color:var(--gold)">' + esc(NS.money(d.amount + myFee, d.currency)) + "</span></div></div>" +
       (me.paid
         ? '<div class="msg msg-ok show">✓ ' + esc(t("Tu as payé ta part pour ce tour. Merci !", "You paid your share for this round. Thank you!")) + "</div>"
@@ -131,7 +131,7 @@ function bind() {
     else { try { await navigator.clipboard.writeText(text + " " + inviteLink()); NS.toast(t("Lien d'invitation copié ✓", "Invitation link copied ✓"), "ok"); } catch (e) { NS.toast(inviteLink()); } }
   });
   on("payBtn", () => {
-    document.getElementById("paySub").textContent = t("Total : ", "Total: ") + NS.money(d.amount + NS.fee(d.amount, d.my_plan), d.currency) + t(" (dont commission ", " (incl. fee ") + NS.money(NS.fee(d.amount, d.my_plan), d.currency) + ")";
+    document.getElementById("paySub").textContent = t("Total : ", "Total: ") + NS.money(d.amount + NS.fee(d.amount, d.my_plan, d.currency), d.currency) + t(" (dont frais NEOSUSU ", " (incl. NEOSUSU fee ") + NS.money(NS.fee(d.amount, d.my_plan, d.currency), d.currency) + ")";
     document.getElementById("payModal").classList.add("open");
   });
   on("startBtn", async () => {
@@ -179,5 +179,6 @@ async function load() {
 }
 load();
 </script>
+<script src="./neo-rgpd.js"></script>
 </body>
 </html>

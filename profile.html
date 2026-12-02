@@ -65,8 +65,12 @@
   <div class="section-title"><span data-fr="Préférences" data-en="Preferences">Préférences</span></div>
   <button class="menu-item" id="langItem" type="button"><span class="menu-icon">🌍</span><div class="menu-text"><div class="menu-label" data-fr="Langue" data-en="Language">Langue</div><div class="menu-detail" data-fr="Français — toucher pour passer en anglais" data-en="English — tap to switch to French">Français — toucher pour passer en anglais</div></div><span class="menu-arrow">›</span></button>
 
+  <div class="section-title"><span data-fr="Confidentialité" data-en="Privacy">Confidentialité</span></div>
+  <a class="menu-item" href="./mes-donnees.html"><span class="menu-icon">🛡️</span><div class="menu-text"><div class="menu-label" data-fr="Mes données" data-en="My data">Mes données</div><div class="menu-detail" data-fr="Consentements, Score NEO expliqué, export, suppression" data-en="Consents, NEO Score explained, export, deletion">Consentements, Score NEO expliqué, export, suppression</div></div><span class="menu-arrow">›</span></a>
+  <a class="menu-item" href="./confidentialite.html"><span class="menu-icon">📜</span><div class="menu-text"><div class="menu-label" data-fr="Politique de confidentialité" data-en="Privacy policy">Politique de confidentialité</div><div class="menu-detail" data-fr="Comment nous protégeons vos données" data-en="How we protect your data">Comment nous protégeons vos données</div></div><span class="menu-arrow">›</span></a>
+
   <div class="section-title"><span data-fr="Aide" data-en="Help">Aide</span></div>
-  <a class="menu-item" href="mailto:contact@neo-susu.com"><span class="menu-icon">💬</span><div class="menu-text"><div class="menu-label" data-fr="Aide et contact" data-en="Help and contact">Aide et contact</div><div class="menu-detail">contact@neo-susu.com</div></div><span class="menu-arrow">›</span></a>
+  <a class="menu-item" href="mailto:contact@neosusu.com"><span class="menu-icon">💬</span><div class="menu-text"><div class="menu-label" data-fr="Aide et contact" data-en="Help and contact">Aide et contact</div><div class="menu-detail">contact@neosusu.com</div></div><span class="menu-arrow">›</span></a>
 
   <button class="logout-btn" id="logoutBtn" type="button" data-fr="Se déconnecter" data-en="Sign out">Se déconnecter</button>
   <div class="legal">NEO-SUSU · SIREN <span id="siren"></span></div>
@@ -131,5 +135,6 @@ document.getElementById("pwForm").addEventListener("submit", async e => {
   catch (err) { if (err.message !== "redirect") NS.toast(NS.errText(err), "err"); }
 })();
 </script>
+<script src="./neo-rgpd.js"></script>
 </body>
 </html>

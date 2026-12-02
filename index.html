@@ -61,7 +61,7 @@ body { padding: 0; }
 
   <footer class="legal">
     © <span id="year"></span> NEO-SUSU · SIREN <span id="siren"></span><br>
-    <a href="mailto:contact@neo-susu.com">contact@neo-susu.com</a>
+    <a href="mailto:contact@neosusu.com">contact@neosusu.com</a>
   </footer>
 </div>
 <script>
@@ -72,5 +72,6 @@ document.getElementById("demoBtn").addEventListener("click", () => { try { sessi
 // Utilisateur déjà connecté → directement vers son espace
 NS.getUser().then(u => { if (u && !NS.isDemo()) location.replace("./dashboard.html"); }).catch(() => {});
 </script>
+<script src="./neo-rgpd.js"></script>
 </body>
 </html>
